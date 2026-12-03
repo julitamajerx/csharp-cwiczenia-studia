@@ -8,22 +8,38 @@ namespace test.Classes
     {
         private List<Product> products = new List<Product>();
 
+        public decimal Total
+        {
+            get
+            {
+                decimal sum = 0;
+
+                foreach (Product product in products)
+                {
+                    sum = sum + product.TotalPrice;
+                }
+
+                return sum;
+            }
+        }
+
         public void AddProduct(Product product) 
         {
             products.Add(product);
         }
 
-        public decimal Total()
-        {
+         public decimal TotalFor(ProductCategory category)
+         {
             decimal sum = 0;
 
             foreach (Product product in products)
             {
-                sum = sum + product.TotalPrice();
+                if (product.Category == category)
+                    sum = sum + product.TotalPrice;
             }
 
             return sum;
-        }
+         }
 
         public void Print() 
         {
@@ -33,7 +49,7 @@ namespace test.Classes
             }
 
             Console.WriteLine("--------------------------");
-            Console.WriteLine($"Suma: {Total():F2} zł");
+            Console.WriteLine($"Suma: {Total:F2} zł");
 
         }
     }

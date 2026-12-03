@@ -8,8 +8,8 @@ using test.Classes;
 Receipt receipt = new Receipt();
 try
 {
-    receipt.AddProduct(new Product("Kawa", 15, -3));
-    receipt.AddProduct(new Product("Jajka", 12, 2));
+    receipt.AddProduct(new Product("Kawa", 15, -3, ProductCategory.Drink));
+    receipt.AddProduct(new Product("Jajka", 12, 2, ProductCategory.Food));
 }
 catch(ArgumentException e)
 {
