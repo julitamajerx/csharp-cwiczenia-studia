@@ -5,18 +5,19 @@ using static test.CastingAndConversionsExercises;
 using static test.StringExercises;
 using test.Classes;
 
-Receipt receipt = new Receipt();
-try
+List<Employee> employees = new List<Employee>
 {
-    receipt.AddProduct(new Product("Kawa", 15, -3, ProductCategory.Drink));
-    receipt.AddProduct(new Product("Jajka", 12, 2, ProductCategory.Food));
-}
-catch(ArgumentException e)
+    new Employee("Ola", 8000),
+    new Manager("Kasia", 10000, 3000),
+    new Intern("Tomek", 6000)
+};
+
+foreach (Employee e in employees)
 {
-    Console.WriteLine(e.Message.ToString());
+    Console.WriteLine($"{e.Name}: {e.CalculateSalary():F2} zł");
 }
 
-receipt.Print();
+Console.WriteLine(Employee.TotalSalary(employees));
 
 Console.ReadKey();
 
