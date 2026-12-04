@@ -5,19 +5,16 @@ using static test.CastingAndConversionsExercises;
 using static test.StringExercises;
 using test.Classes;
 
-List<Employee> employees = new List<Employee>
+List<Shape> shapes = new List<Shape>
 {
-    new Employee("Ola", 8000),
-    new Manager("Kasia", 10000, 3000),
-    new Intern("Tomek", 6000)
+    new Rectangle(20, 15),
+    new Circle(10)
 };
 
-foreach (Employee e in employees)
+foreach (Shape shape in shapes)
 {
-    Console.WriteLine($"{e.Name}: {e.CalculateSalary():F2} zł");
+    Console.WriteLine(shape.Describe());
 }
-
-Console.WriteLine(Employee.TotalSalary(employees));
 
 Console.ReadKey();
 
