@@ -12,5 +12,13 @@ namespace test.Classes
         {
             return $"Pole: {Area():F2}, obwód {Perimeter():F2}";
         }
+
+        protected static double ValidatePositive(double number, string name)
+        {
+            if (number <= 0)
+                throw new ArgumentException($"{name}: wartość musi być większa od zera.");
+
+            return number;
+        }
     }
 }

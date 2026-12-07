@@ -6,12 +6,12 @@ namespace test.Classes
 {
     internal class Circle : Shape
     {
-        public double Radius { get; set; }
+        public double Radius { get; }
         private const double pi = Math.PI;
 
         public Circle (double radius)
         {
-            Radius = radius;
+            Radius = ValidatePositive(radius, "Promień");
         }
 
         public override double Area() => pi * Math.Pow(Radius, 2);

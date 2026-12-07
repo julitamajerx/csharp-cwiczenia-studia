@@ -4,7 +4,7 @@ using System.Text;
 
 namespace test.Classes
 {
-    internal class Employee
+    internal class Employee : IPayable
     {
         public string Name { get; set; }
         public decimal BaseSalary { get; private set; }
@@ -36,6 +36,11 @@ namespace test.Classes
                 total += employee.CalculateSalary();
             }
             return total;
+        }
+
+        public decimal GetPaymentAmount()
+        {
+            return CalculateSalary();
         }
     }
 }

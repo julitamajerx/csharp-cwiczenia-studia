@@ -16,7 +16,7 @@ namespace test.Classes
         private void SetBonus(decimal bonus)
         {
             if (bonus < 0)
-                throw new ArgumentException("Bonus nie może być mniejsze od zera.");
+                throw new ArgumentException("Bonus nie może być ujemny.");
 
             Bonus = bonus;
         }
