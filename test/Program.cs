@@ -6,8 +6,6 @@ using static test.StringExercises;
 using test.Classes;
 
 
-
-
 Console.WriteLine();
 Console.ReadKey();
 
