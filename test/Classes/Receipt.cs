@@ -6,6 +6,7 @@ namespace test.Classes
 {
     internal class Receipt
     {
+        public event Action<Product>? ProductAdded;
         private List<Product> products = new List<Product>();
 
         public decimal Total
@@ -26,6 +27,7 @@ namespace test.Classes
         public void AddProduct(Product product) 
         {
             products.Add(product);
+            ProductAdded?.Invoke(product);
         }
 
          public decimal TotalFor(ProductCategory category)
